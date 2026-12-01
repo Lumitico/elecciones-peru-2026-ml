@@ -1,0 +1,492 @@
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do.\do\_\do\?\do\=\do\&}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{microtype}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{5}
+\setcounter{totalnumber}{10}
+\setcounter{dbltopnumber}{5}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\usepackage{balance}
+
+% Hyperlink styling
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+% Official LACCEI 2026 header and footer (camera-ready)
+\newcommand{\lacceifooter}{24th LACCEI International Multi-Conference for Engineering, Education, and Technology: ``Engineering without Borders: Artificial Intelligence, Knowledge, Innovation, and Alliances for a Future from the Americas''. Hybrid Event, Santiago-Chile, July 15 - 17, 2026.}
+% TODO: replace XXXX with the paper ID assigned in ConfTool
+\newcommand{\lacceidoi}{ISBN: 978-628-96613-3-0. ISSN: 2414-6390. Digital Object Identifier: \url{https://dx.doi.org/10.18687/LACCEI2026.1.1.XXXX}}
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{13pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\parbox{\textwidth}{\footnotesize\itshape \lacceifooter\ \hfill \normalfont\thepage}}
+\fancypagestyle{lacceifirst}{%
+  \fancyhf{}%
+  \fancyhead[C]{\footnotesize \lacceidoi}%
+  \fancyfoot[C]{\parbox{\textwidth}{\footnotesize\itshape \lacceifooter\ \hfill \normalfont\thepage}}%
+}
+
+\makeatletter
+\renewenvironment{abstract}{%
+  \normalfont\@IEEEabskeysecsize
+  \noindent\textbf{\textit{\abstractname}}---\relax
+}{\par\normalfont\normalsize}
+
+\renewenvironment{IEEEkeywords}{%
+  \normalfont\@IEEEabskeysecsize
+  \noindent\textbf{\textit{\IEEEkeywordsname}}---\relax
+}{\par\normalfont\normalsize}
+\renewcommand{\refname}{References}
+\makeatother
+
+\definecolor{tableheader}{RGB}{234,236,238}
+\definecolor{rowalt}{RGB}{248,249,249}
+
+\begin{document}
+
+\pagestyle{fancy}
+
+\twocolumn[{%
+  \centering
+  {\LARGE\bfseries Territorial Clustering of Electoral Preferences in the 2026 Peruvian Presidential First Round Using Unsupervised Machine Learning on Official ONPE Data\par}
+  \vspace{1.8ex}
+  {\normalsize\bfseries Luis Miguel Tirabantes C\'ordova$^{1}$\par}
+  \vspace{0.4ex}
+  {\normalsize\textit{Faculty Mentor:} Omar Santill\'an Aching$^{2}$\par}
+  \vspace{1.0ex}
+  {\footnotesize $^{1}$Department of Engineering, Universidad Tecnol\'ogica del Per\'u, Lima, Per\'u, \texttt{u17307151@utp.edu.pe}\\
+  $^{2}$Department of Engineering, Universidad Tecnol\'ogica del Per\'u, Lima, Per\'u, \texttt{c25611@utp.edu.pe}\par}
+  \vspace{2.4ex}
+  \parbox{\textwidth}{%
+    \renewcommand\abstractname{Abstract}%
+    \renewcommand\IEEEkeywordsname{Keywords}%
+    \begin{abstract}
+Peru's party system is highly fragmented, and voting patterns change sharply from one district to another. In this study, we segment all 1,890 Peruvian districts according to the 2026 first-round presidential election results published by the National Office of Electoral Processes (ONPE). Processing the raw electoral matrix directly is difficult because it contains 35 presidential tickets---most of them near zero---and mixes two incompatible geographic coding systems (INEI vs. RENIEC/ONPE UBIGEO). To handle both issues, we built a reproducible CRISP-DM workflow that reconciles all district codes deterministically and compares five unsupervised clustering families across $k = 2$ and $k = 3$ (with K-Means also tested up to $k = 5$). Instead of feeding all 35 raw shares into the models (Baseline at $k = 2$: Silhouette = 0.1409, Davies-Bouldin = 2.5742, Calinski-Harabasz = 208.39), our proposed feature scheme keeps the main political forces (mean district share $\ge 4\,\%$ or district wins), groups minor parties, and adds the Effective Number of Parties (ENP) and the district victory margin. This change raised Silhouette to 0.2841 ($k = 2$) and 0.2650 ($k = 3$), lowered Davies-Bouldin to 1.3214 and 1.4868, and increased Calinski-Harabasz to 824.39 and 702.34. Choosing $k = 3$ with K-Means reveals three clear district profiles: Andean-rural dominance (JPP 47.70\,\%, margin 32.70 pp), coastal-urban competition (FP 27.99\,\%, margin 13.69 pp), and central/intermediate-city hyperfragmentation (ENP = 8.07, margin 6.80 pp). All code and cleaned data are available at \url{https://github.com/Lumitico/elecciones-peru-2026-ml}.
+    \end{abstract}
+    \vspace{0.7em}
+    \begin{IEEEkeywords}
+Territorial clustering, electoral open data, unsupervised Machine Learning, presidential first round, CRISP-DM.
+    \end{IEEEkeywords}
+  }
+  \vspace{2.2em}
+}]
+
+\thispagestyle{lacceifirst}
+
+\section{Introduction}
+
+To see where each political party actually holds support and how tight local races are, national totals are not enough: the analysis has to reach the district level. This question goes beyond Peru. According to International IDEA's Democracy Tracker, average turnout across the Americas stood at 59.91\,\% in the first half of 2024 (as of June 30) \cite{idea2024}. Meanwhile, Latinobar\'ometro 2024 (section 4.11.6) reports that 62\,\% of Latin Americans and 55\,\% of Peruvians believe their vote shapes the country's future, even while distrust in political parties remains widespread \cite{latinobarometro2024}.
+
+In Peru, district-level voting varies sharply across space, largely because party organizations are weak and fragmented \cite{sulmont2018, levitsky2003}. Prior studies show that electoral preferences follow geographic divides, urbanization levels, and rurality gaps \cite{quintanilla2020, carranza2022}. Using local indicators of spatial association (LISA) on the 2021 general election, Encinas and Fuentes Diestra \cite{encinas2021} demonstrated that Peruvian voters do not align into uniform macro-regions, but rather into fragmented local mosaics.
+
+That dispersion grew even sharper in the April 12, 2026 presidential first round. The National Jury of Elections (JNE) initially received 36 presidential ticket filings and over 1,700 congressional lists \cite{jne2025_inscripcion, jne2026_compendio}. Later, through Resolution No. 01246-2026-JEE-LIC1/JNE, the Lima Centro 1 Special Electoral Jury voided the ticket of the Partido de los Trabajadores y Emprendedores (PTE-Per\'u) following the death of its presidential candidate, counting its ballots as null votes \cite{jee2026_pte}. As a result, 35 valid presidential tickets competed across all 1,890 districts, with official results published on ONPE's real-time portal \cite{onpe2026_resultados_web}. ONPE's \textit{Anal\'itica Electoral No. 1} reported a drop in national absenteeism from 28\,\% in 2021 to 24\,\% in 2026, though territorial gaps persisted \cite{onpe2026_analitica1}, while \textit{Anal\'itica Electoral No. 3} documented first-place finishes in 1,108 districts for Juntos por el Per\'u (JPP) and 583 for Fuerza Popular (FP) \cite{onpe2026_noticia1427006}.
+
+In recent electoral geography research, unsupervised clustering of administrative units (communes, municipalities, and districts) has gained ground over individual-level models. Table~\ref{tab:antecedentes} summarizes the closest regional studies.
+
+\begin{table*}[t]
+\centering
+\caption{Comparative summary of regional studies on electoral clustering and territorial analytics (Peru, Chile, Brazil, and Colombia).}
+\label{tab:antecedentes}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{} l p{2.3cm} p{2.4cm} p{2.5cm} p{2.4cm} X @{}}
+\toprule
+\textbf{Author (Year)} & \textbf{Country / Level} & \textbf{Data Source} & \textbf{Algorithms} & \textbf{Metrics} & \textbf{Main Contribution to This Study} \\
+\midrule
+Encinas and Fuentes (2021) \cite{encinas2021} & Peru / District & ONPE (2021 Election) & LISA, Bivariate Moran & Pseudo $p$-value, Moran's $I$ & Shows district voting does not follow uniform macro-zones. \\
+Zachar\'ias et al. (2015) \cite{zacharias2015} & Peru / Polling & ONPE / UNDP & Multivariate regression & Adjusted $R^2$, $F$-test & Separates individual votes from district aggregates to avoid ecological fallacy. \\
+Rebolledo-Vega et al. (2025) \cite{rebolledo2025} & Chile / Commune & SERVEL / Census & Ward HAC + K-Means & WCSS, Silhouette & Combines hierarchical and partitional clustering with sociodemographic context. \\
+Jacintho et al. (2021) \cite{jacintho2021} & Brazil / Municipal & TSE Brazil (5 stages) & LISA + Ward HAC & Silhouette, CH, Davies-Bouldin & Evaluates a multi-stage workflow with internal clustering indices. \\
+Silva et al. (2022) \cite{silva2022} & Brazil / Regional & TSE / Social Dev. & K-Means ($k = 4$) & Within-cluster inertia & Links electoral typologies to socioeconomic development gaps. \\
+D\'iaz-Arguello (2025) \cite{diaz2025} & Colombia / Municipal & Registradur\'ia Nal. & K-Means (Filter $> 5\,\%$) & Silhouette Score & Proves that filtering marginal parties removes dimensional noise. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Even though ONPE releases open data for every election, we still lack a clear empirical explanation of why Peru's 1,890 districts vote in such contrasting and fragmented ways. Three practical hurdles hold back this analysis. First, standard maps often show only the winning party or impose fixed macro-zones (coast, highlands, and jungle) \cite{quintanilla2020, encinas2021}, hiding strong runner-up parties, local ties, and hyperfragmented pockets. Second, feeding 35 raw vote-share columns directly into distance-based clustering introduces heavy dimensional noise because most entries are near zero \cite{diaz2025}. Third, historical mismatches between RENIEC/ONPE UBIGEO codes and INEI's official catalog \cite{inei2026_directorio} have forced researchers to drop districts rather than analyze the full country.
+
+We hypothesize that Peruvian districts do not group along traditional geographic macro-zones, but rather into a small set of competitive profiles shaped by party fragmentation, first-party dominance, and structural territorial conditions.
+
+The general objective is to identify, validate, and interpret the territorial clusters underlying district-level preferences in Peru's 2026 presidential first round using unsupervised Machine Learning under CRISP-DM. Directly addressing the three obstacles above, our specific objectives are: 1) to reconcile RENIEC/ONPE and INEI UBIGEO codes and apply feature engineering to the 35 tickets so all 1,890 districts are analyzed without dimensional noise; 2) to move beyond fixed geographic divisions by benchmarking five clustering families with internal metrics (Silhouette, Calinski-Harabasz, Davies-Bouldin) and inter-model stability (ARI, NMI); and 3) to interpret why districts vote differently by combining the resulting clusters with national maps, prior literature, and INEI territorial indicators.
+
+This paper contributes in three ways: it provides a full-country quantitative map of Peruvian district voting; it tests marginal-party filtering plus structural indicators under extreme 35-ticket fragmentation; and it releases a reproducible pipeline and harmonized dataset at \url{https://github.com/Lumitico/elecciones-peru-2026-ml} for researchers, parties, and electoral agencies, following the applied engineering approach of Ovalle et al. \cite{ovalle2024, ovalle2026_laccei}.
+
+\section{Methodology}
+
+The workflow follows six steps under CRISP-DM \cite{chapman2000, schroer2021}: (A) UBIGEO reconciliation and territorial coverage; (B) ONPE microdata auditing; (C) feature engineering and compositional transformation; (D) multi-algorithm modeling; (E) internal mathematical validation; and (F) reproducible cartographic deployment (Fig.~\ref{fig:crispdm}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figuras_laccei/fig1_crispdm.png}
+\caption{CRISP-DM pipeline architecture: domain and data understanding, feature engineering, multi-algorithm modeling, mathematical validation, and reproducible deployment ($N = 1{,}890$ districts).}
+\label{fig:crispdm}
+\end{figure}
+
+\subsection{Data Source, Geographic Reconciliation, and Coverage}
+
+We used official 2026 first-round presidential results published by ONPE \cite{onpe2026_resultados_web}, taking each Peruvian district as the unit of analysis ($N = 1{,}890$).
+
+A recurring obstacle when joining electoral tables with official maps is the UBIGEO coding mismatch. While INEI's catalog \cite{inei2026_directorio} lists 1,893 statutory districts and assigns Callao department code 07 within the alphabetical 01--25 sequence, RENIEC/ONPE omits Callao from that numbering and gives Lima prefix 14 instead of 15. This creates a systematic $-1$ shift in department codes from Cusco (08 in INEI becomes 07 in ONPE) through Ucayali (25 to 24), affecting La Libertad (13 to 12), Lambayeque (14 to 13), Lima (15 to 14), Madre de Dios (17 to 16), Moquegua (18 to 17), Pasco (19 to 18), Piura (20 to 19), Puno (21 to 20), San Mart\'in (22 to 21), and Tacna (23 to 22).
+
+To avoid dropping districts, our pipeline runs a deterministic in-memory matching module that corrects this offset and resolves all 23 historically problematic districts (including Vir\'u in La Libertad, Eten in Lambayeque, San Miguel and San Andr\'es de Tupicocha in Lima, Puerto Berm\'udez and T\'apuc in Pasco, Ayabaca and Jilil\'i in Piura, Macari and Pisacoma in Puno, Juanju\'i and Rioja in San Mart\'in, and Calana and Susapaya in Tacna). In this way, all 1,890 electoral districts are retained with 100.00\,\% referential integrity.
+
+\textbf{Analytical Coverage vs. Cartographic Coverage:} Two coverage levels must be separated:
+\begin{itemize}
+    \item \textit{Analytical Coverage (Study Universe):} Covers all 1,890 official districts (100.00\,\%). Every district enters scaling, clustering across all five algorithms, and metric/centroid computation.
+    \item \textit{Cartographic Coverage (Spatial Visualization):} Covers 1,832 matched districts (96.93\,\%) in the public simplified GeoJSON layer (\texttt{peru\_distrital\_simple.geojson} \cite{eladio2020}). The remaining 58 districts (3.07\,\%) were legally created between 2014 and 2021 (including Mi Per\'u in Callao; Jos\'e Mar\'ia Arguedas in Apur\'imac; Canayre, Uchuraccay, Pucacolpa, Chaca, Putis, Samugari, Anchihuay, Oronccoy, Uni\'on Progreso, R\'io Magdalena, Ninabamba, and Patibamba in Ayacucho/VRAEM; plus recent districts in Hu\'anuco, Loreto, and San Mart\'in) and are not yet vectorized in that simplified geometry. Those 58 districts participate fully in Machine Learning modeling and are only omitted from the 2D choropleth map.
+\end{itemize}
+
+\subsection{Microdata Auditing and Integration under CRISP-DM}
+
+We audited JNE and ONPE records to verify the 35 valid tickets after PTE-Per\'u's removal, building a complete $1{,}890 \times 35$ matrix with no missing values. This audit also uncovered five three-decimal ties in the published share table (Table~\ref{tab:empates}).
+
+\subsection{Feature Engineering and Compositional Treatment}
+
+Because feeding 35 raw percentage columns creates severe zero-inflation and distorts distances, we tested three feature schemes:
+\begin{itemize}
+    \item \textit{Scheme A (Baseline):} Uses all 35 raw vote-share columns standardized with \texttt{StandardScaler} ($\mu = 0, \sigma = 1$).
+    \item \textit{Scheme B (Proposed Feature Engineering):} Following D\'iaz-Arguello \cite{diaz2025}, we kept as standalone features only the 6 parties with substantive national or territorial weight (mean district share $> 4\,\%$ or more than 50 district wins: JPP, FP, PCO, AN, RP, and PBG). The remaining 29 minor parties, which together account for 21 isolated district wins, were aggregated into \texttt{PCT\_OTROS} (mean 27.02\,\%). We also added two structural competition features: District Victory Margin (MV, percentage-point gap between first and second place) and Laakso-Taagepera's Effective Number of Parties (\ref{eq:nep}).
+    \item \textit{Scheme C (Compositional CLR + PCA):} Since vote shares sum to a constant \cite{greenacre2021}, we applied the centered log-ratio transformation (CLR, (\ref{eq:clr})) followed by PCA retaining 85\,\% of cumulative variance.
+\end{itemize}
+
+\subsection{Evaluated Machine Learning Algorithms}
+
+We benchmarked five clustering families \cite{rokach2005}: partitional K-Means \cite{hartigan1979}; its medoid-based robust variant K-Medoids (PAM); Ward-linkage agglomerative hierarchical clustering (HAC) \cite{ward1963}; full-covariance Gaussian Mixture Models (GMM) fitted via EM \cite{dempster1977}; and Spectral Clustering built on a 15-nearest-neighbor affinity graph. K-Means was evaluated from $k = 2$ to $5$, while the cross-algorithm benchmark focused on $k = 2$ and $k = 3$, where cohesion and interpretability peak (Table~\ref{tab:modelos}).
+
+\subsection{Mathematical Validation Metrics and Equations}
+
+Following Ovalle et al. \cite{ovalle2024}, partitions were evaluated using the following objective functions. Rousseeuw's Silhouette coefficient \cite{rousseeuw1987} compares each district $i$'s mean intra-cluster distance $a(i)$ against its mean distance to the nearest neighboring cluster $b(i)$:
+\begin{equation}
+S = \frac{1}{N} \sum_{i=1}^{N} \frac{b(i) - a(i)}{\max(a(i), b(i))}
+\label{eq:silhouette}
+\end{equation}
+
+The Calinski-Harabasz index \cite{calinski1974} rewards partitions whose between-cluster dispersion ($\mathbf{B}_k$) dominates within-cluster dispersion ($\mathbf{W}_k$):
+\begin{equation}
+CH(k) = \frac{\mathrm{Tr}(\mathbf{B}_k)}{\mathrm{Tr}(\mathbf{W}_k)} \times \frac{N - k}{k - 1}
+\label{eq:ch}
+\end{equation}
+
+The Davies-Bouldin index \cite{davies1979} measures the worst-case ratio of within-cluster scatter ($\sigma_c, \sigma_m$) to centroid separation ($d(\mu_c, \mu_m)$):
+\begin{equation}
+DB = \frac{1}{k} \sum_{c=1}^{k} \max_{m \neq c} \left( \frac{\sigma_c + \sigma_m}{d(\mu_c, \mu_m)} \right)
+\label{eq:db}
+\end{equation}
+
+Local party fragmentation was summarized via the Effective Number of Parties across all $D = 35$ tickets:
+\begin{equation}
+\mathrm{NEP}_i = \frac{1}{\sum_{j=1}^{D} (p_{i,j} / 100)^2}
+\label{eq:nep}
+\end{equation}
+
+For compositional data \cite{greenacre2021}, the CLR transform subtracts the log geometric mean per district (Eq.~\ref{eq:clr}):
+\begin{equation}
+\mathrm{clr}(Z_{i,j}) = \ln(Z_{i,j}) - \frac{1}{D} \sum_{l=1}^{D} \ln(Z_{i,l})
+\label{eq:clr}
+\end{equation}
+
+\subsection{Deployment, Cartography, and Reproducibility}
+
+The final stage outputs four traceable artifacts: the harmonized district dataset, the JSON benchmark log covering all 28 evaluated models, the 2D PCA projection, and the choropleth map across all 1,832 matched polygons (Fig.~\ref{fig:mapa}), published openly with fixed seed (\texttt{random\_state = 42}).
+
+\section{Results}
+
+\subsection{Descriptive Distribution, District Reconciliation, and Tie Audit}
+
+Table~\ref{tab:descriptivos} summarizes the descriptive statistics across all 1,890 districts. Juntos por el Per\'u (JPP) placed first algorithmically in 1,107 districts (58.57\,\%, mean 28.10\,\%), followed by Fuerza Popular (FP) in 583 districts (30.85\,\%, mean 16.07\,\%). The remaining forces won smaller shares of districts: Ahora Naci\'on (AN) won 74 (3.92\,\%), Partido C\'ivico Obras (PCO) 51 (2.70\,\%), Renovaci\'on Popular (RP) 36 (1.90\,\%), and Partido del Buen Gobierno (PBG) 18 (0.95\,\%), while the 29 minor parties combined won 21 scattered districts (1.11\,\%). These counts sum exactly to the full universe: $1{,}107 + 583 + 74 + 51 + 36 + 18 + 21 = 1{,}890$ districts (100.00\,\%).
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive statistics of electoral variables ($N = 1{,}890$).}
+\label{tab:descriptivos}
+\footnotesize
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}X c c r}
+\toprule
+\textbf{Variable / Party} & \textbf{Mean} & \textbf{SD} & \textbf{Wins (\%)} \\
+\midrule
+Juntos por el Per\'u (JPP) & 28.10\% & 17.40\% & 1,107 (58.57\%) \\
+Fuerza Popular (FP) & 16.07\% & 11.20\% & 583 (30.85\%) \\
+Ahora Naci\'on (AN) & 7.84\% & 5.08\% & 74 (3.92\%) \\
+Partido C\'ivico Obras (PCO) & 12.01\% & 4.88\% & 51 (2.70\%) \\
+Renovaci\'on Popular (RP) & 4.38\% & 4.97\% & 36 (1.90\%) \\
+Partido Buen Gobierno (PBG) & 4.58\% & 4.06\% & 18 (0.95\%) \\
+Other Parties (29 tickets) & 27.02\% & 7.70\% & 21 (1.11\%) \\
+\midrule
+Effective Number of Parties (ENP) & 6.18 & 2.14 & [2.07 -- 13.98] \\
+District Victory Margin (MV) & 18.24 pp & 14.83 pp & [0.00 -- 72.39] \\
+\bottomrule
+\multicolumn{4}{@{}p{\columnwidth}@{}}{\scriptsize \textit{Note:} in the last two rows, the final column reports the district $[$min.\ -- max.$]$ range instead of wins; \textit{Other Parties} represents the aggregate share of the 29 remaining tickets.} \\
+\end{tabularx}
+\end{table}
+
+\textbf{Reconciliation with ONPE Official Counts and Rounding Ties:} ONPE's \textit{Anal\'itica Electoral No. 3} \cite{onpe2026_noticia1427006} and portal \cite{onpe2026_resultados_web} report 1,108 district wins for JPP and 583 for FP. The single-district gap in JPP (1,107 vs. 1,108; 99.95\,\% agreement) comes from three-decimal rounding ties in the open percentage table, which omits raw integer vote counts. Five districts showed exact three-decimal ties (margin 0.000 pp; Table~\ref{tab:empates}):
+
+\begin{table}[htbp]
+\centering
+\caption{Districts with three-decimal ties in the exported matrix.}
+\label{tab:empates}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{} l c l l @{}}
+\toprule
+\textbf{District (Region)} & \textbf{UBIGEO R/I} & \textbf{Tie (3 dec.)} & \textbf{\texttt{idxmax()}} \\
+\midrule
+Limabamba (Amaz.) & 010505/010605 & FP / RP (15.495\,\%) & FP \\
+Chacas (\'Ancash) & 021801/020401 & JPP / AN (18.951\,\%) & JPP \\
+Ingenio (Jun\'in) & 110121/120122 & FP / JPP (18.847\,\%) & FP \\
+Padre M\'arquez (Lor.) & 150503/160603 & FP / JPP (28.455\,\%) & FP \\
+Ajoyani (Puno) & 200302/210302 & JPP / PCO (25.495\,\%) & JPP \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Because \texttt{idxmax()} breaks floating-point ties by column order (where \texttt{PCT\_FUERZA\_POPULAR} precedes \texttt{PCT\_JUNTOS\_POR\_EL\_PER\'U}), it assigns FP in Ingenio and Padre M\'arquez, yielding 1,107 wins for JPP and 583 for FP. ONPE resolves official winners (1,108 JPP / 583 FP) using unrounded integer tally-sheet votes (with public lot-drawing under Law No. 26859, Art. 275, only for true integer ties). Since our unsupervised models use continuous shares, ENP, and MV rather than winner labels, this tie-breaking nuance has zero effect on clusters or metrics.
+
+\subsection{Multi-Model Comparison and Performance Across Schemes}
+
+Table~\ref{tab:modelos} reports the quantitative benchmark. Under Scheme B, K-Means doubles Silhouette relative to the Scheme A baseline (from 0.1409 to 0.2841 at $k = 2$ and 0.2650 at $k = 3$), quadruples Calinski-Harabasz (from 208.39 to 824.39 at $k = 2$ and 702.34 at $k = 3$), and cuts Davies-Bouldin from 2.5742 to 1.3214 ($k = 2$) and 1.4868 ($k = 3$).
+
+\begin{table*}[t]
+\centering
+\caption{Comparative model performance across preprocessing schemes ($N = 1{,}890$ districts).}
+\label{tab:modelos}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l c c c c l @{}}
+\toprule
+\textbf{Scheme} & \textbf{Algorithm} & \textbf{$k$} & \textbf{Silhouette ($S \uparrow$)} & \textbf{Calinski-Harabasz ($CH \uparrow$)} & \textbf{Davies-Bouldin ($DB \downarrow$)} & \textbf{Cluster Sizes} \\
+\midrule
+Scheme A (35 raw) & K-Means (Baseline) & 2 & 0.1409 & 208.39 & 2.5742 & [1191, 699] \\
+Scheme A (35 raw) & K-Means (Baseline) & 3 & 0.1150 & 169.72 & 2.4450 & [917, 531, 442] \\
+Scheme A (35 raw) & K-Means (Baseline) & 4 & 0.1023 & 144.94 & 2.6841 & [423, 669, 321, 477] \\
+Scheme A (35 raw) & K-Means (Baseline) & 5 & 0.1016 & 130.32 & 2.3997 & [715, 63, 525, 210, 377] \\
+\midrule
+Scheme B (Proposed) & K-Means & 2 & \textbf{0.2841} & \textbf{824.39} & \textbf{1.3214} & [1100, 790] \\
+Scheme B (Proposed) & K-Means (Selected) & 3 & \textbf{0.2650} & \textbf{702.34} & \textbf{1.4868} & [614, 604, 672] \\
+Scheme B (Proposed) & K-Means & 4 & 0.2631 & 685.31 & 1.2969 & [525, 387, 482, 496] \\
+Scheme B (Proposed) & K-Means & 5 & 0.2654 & 657.23 & 1.1882 & [457, 45, 506, 418, 464] \\
+Scheme B (Proposed) & K-Medoids (PAM) & 2 & 0.2825 & 805.99 & 1.3880 & [926, 964] \\
+Scheme B (Proposed) & K-Medoids (PAM) & 3 & 0.2408 & 635.74 & 1.4133 & [837, 694, 359] \\
+Scheme B (Proposed) & HAC (Ward) & 2 & 0.2684 & 769.24 & 1.2762 & [1219, 671] \\
+Scheme B (Proposed) & HAC (Ward) & 3 & 0.2309 & 616.18 & 1.4575 & [894, 671, 325] \\
+Scheme B (Proposed) & GMM & 2 & 0.2622 & 705.01 & 1.4985 & [885, 1005] \\
+Scheme B (Proposed) & GMM & 3 & 0.2321 & 513.45 & 1.8230 & [932, 601, 357] \\
+Scheme B (Proposed) & Spectral Clustering & 2 & 0.2768 & 796.53 & 1.2686 & [1202, 688] \\
+Scheme B (Proposed) & Spectral Clustering & 3 & 0.2651 & 562.70 & 1.1231 & [1272, 546, 72] \\
+\midrule
+Scheme C (CLR + PCA 85\%) & K-Means & 2 & 0.1231 & 227.64 & 2.6814 & [1015, 875] \\
+Scheme C (CLR + PCA 85\%) & K-Means & 3 & 0.0943 & 180.44 & 2.6619 & [726, 628, 536] \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\textbf{Justification for $k = 3$:} Although a binary split ($k = 2$) maximizes global Silhouette (0.2841) by separating Lima and the Coast from the interior, the optimization curves (Fig.~\ref{fig:curvas}) show a clear elbow at $k = 3$. We selected $k = 3$ because it preserves strong cohesion (Silhouette = 0.2650, Calinski-Harabasz = 702.34) while separating two very different interior realities that $k = 2$ merges: an Andean-rural bloc led by a single dominant party and an intermediate-city bloc marked by heavy fragmentation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figuras_laccei/fig2_curvas_optimizacion.png}
+\caption{Optimization curves ($k = 2..5$): (a) Silhouette score ($S \uparrow$), where K-Means (blue) doubles the 35-variable baseline (gray) and reaches $S = 0.2650$ in the selected $k = 3$ band; (b) Davies-Bouldin index ($DB \downarrow$), where Scheme B models cut dispersion sharply versus the baseline ($DB = 2.4450$), with Spectral at $1.1231$ and stable K-Means at $1.4868$.}
+\label{fig:curvas}
+\end{figure}
+
+\subsection{Partition Stability and Agreement (ARI and NMI)}
+
+Table~\ref{tab:estabilidad} shows inter-model agreement under Scheme B. At $k = 2$, geometric methods reach high agreement (K-Means vs. PAM: ARI = 0.7291; K-Means vs. Ward HAC: ARI = 0.7267). At $k = 3$, agreement remains moderate to substantial (K-Means vs. Ward HAC: ARI = 0.5971, NMI = 0.6133; K-Means vs. PAM: ARI = 0.4279, NMI = 0.4759), showing that the cores of the three profiles hold steady across objective functions while transition districts shift gradually.
+
+\begin{table}[htbp]
+\centering
+\caption{Inter-model stability and agreement matrix (Scheme B).}
+\label{tab:estabilidad}
+\footnotesize
+\begin{tabularx}{\columnwidth}{l c c c}
+\toprule
+\textbf{Algorithm Pair} & \textbf{$k$} & \textbf{ARI} & \textbf{NMI} \\
+\midrule
+K-Means vs. K-Medoids (PAM) & 2 & 0.7291 & 0.6850 \\
+K-Means vs. K-Medoids (PAM) & 3 & 0.4279 & 0.4759 \\
+K-Means vs. HAC (Ward) & 2 & 0.7267 & 0.6531 \\
+K-Means vs. HAC (Ward) & 3 & 0.5971 & 0.6133 \\
+K-Means vs. Spectral & 2 & 0.7765 & 0.7085 \\
+K-Means vs. GMM (Full) & 2 & 0.5205 & 0.4809 \\
+HAC (Ward) vs. Spectral & 2 & 0.8702 & 0.7802 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Characterization of Selected Territorial Clusters}
+
+The selected K-Means ($k = 3$) partition divides Peru into three empirical profiles (Table~\ref{tab:perfiles}, Figs.~\ref{fig:espacio_latente} and \ref{fig:mapa}). To avoid double-dipping on clustering features, we omit parametric $p$-values from ANOVA or Chi-square tests and compare cluster centroids directly against national means:
+
+\begin{table*}[t]
+\centering
+\caption{Multivariate profile of the selected territorial clusters (Scheme B, K-Means $k = 3$).}
+\label{tab:perfiles}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} p{4.2cm} X X X c @{}}
+\toprule
+\textbf{Electoral / Structural Indicator} & \textbf{Cluster 0: JPP Hegemony} & \textbf{Cluster 1: Hyperfragmentation} & \textbf{Cluster 2: FP Competition} & \textbf{Global Mean ($N = 1{,}890$)} \\
+\midrule
+District Count (\% National Coverage) & 672 districts (35.56\,\%) & 604 districts (31.96\,\%) & 614 districts (32.49\,\%) & 1,890 (100.00\,\%) \\
+Juntos por el Per\'u (mean \%) & 47.70\,\% & 21.03\,\% & 13.61\,\% & 28.10\,\% \\
+Fuerza Popular (mean \%) & 9.78\,\% & 10.95\,\% & 27.99\,\% & 16.07\,\% \\
+Partido C\'ivico Obras (mean \%) & 12.06\,\% & 15.17\,\% & 8.86\,\% & 12.01\,\% \\
+Ahora Naci\'on - AN (mean \%) & 5.85\,\% & 12.60\,\% & 5.33\,\% & 7.84\,\% \\
+Renovaci\'on Popular (mean \%) & 2.05\,\% & 3.77\,\% & 7.52\,\% & 4.38\,\% \\
+Consolidated Other Parties (mean \%) & 20.62\,\% & 30.28\,\% & 30.83\,\% & 27.02\,\% \\
+Effective Number of Parties (ENP) & 3.89 parties & 8.07 parties & 6.81 parties & 6.18 parties \\
+District Victory Margin (MV) & 32.70 pp & 6.80 pp & 13.69 pp & 18.24 pp \\
+Main Regions by District Count & Cajamarca (113), Ayacucho (82), Apur\'imac (73), Huancavelica (67), Hu\'anuco (63) & Jun\'in (84), Arequipa (81), Cusco (76), \'Ancash (72), Puno (72) & Lima (139), La Libertad (61), \'Ancash (54), Loreto (48), Piura (43) & 25 regional circ. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{itemize}
+    \item \textit{Cluster 0 (Andean-Rural Hegemony, $n = 672$, 35.56\,\%):} High concentration in JPP (47.70\,\%), low party fragmentation ($\mathrm{ENP} = 3.89$), and wide victory margins (32.70 pp), centered in the southern and central-Andean highlands (Cajamarca 113 districts, Ayacucho 82, Apur\'imac 73, Huancavelica 67, Hu\'anuco 63).
+    \item \textit{Cluster 1 (Hyperfragmentation and Dispersion, $n = 604$, 31.96\,\%):} Extremely tight races (mean margin 6.80 pp, containing the three-decimal ties), the highest fragmentation nationwide ($\mathrm{ENP} = 8.07$), and dispersed voting across PCO, AN, and regional lists in intermediate cities and central highlands (Jun\'in 84, Arequipa 81, Cusco 76, \'Ancash 72, Puno 72).
+    \item \textit{Cluster 2 (Urban-Coastal Competition, $n = 614$, 32.49\,\%):} Led by Fuerza Popular (27.99\,\%) alongside Renovaci\'on Popular (7.52\,\%) and JPP (13.61\,\%), with moderate margins (13.69 pp) and $\mathrm{ENP} = 6.81$, concentrated along the coast and northern macro-region (Lima 139, La Libertad 61, \'Ancash 54, Loreto 48, Piura 43).
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figuras_laccei/fig3_espacio_latente.png}
+\caption{Latent space and cluster profiles ($k = 3$): (a) 2D PCA projection on Scheme B (65.9\,\% cumulative variance) and (b) centroid electoral signatures. Colors: \textbf{blue} = Cluster 0 (JPP Hegemony, $n = 672$, Andean-rural); \textbf{green} = Cluster 1 (Hyperfragmentation, $n = 604$, high atomization and narrow margin); \textbf{red} = Cluster 2 (FP Competition, $n = 614$, urban-coastal).}
+\label{fig:espacio_latente}
+\end{figure*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\columnwidth]{figuras_laccei/fig4_mapa_clusters.png}
+\caption{District choropleth map of Peru's territorial clusters (1,832 vectorized districts out of 1,890 analyzed). Colors: \textbf{blue} = Cluster 0 (JPP hegemony in southern and central Andes); \textbf{green} = Cluster 1 (Hyperfragmentation in central corridors and intermediate cities); \textbf{red} = Cluster 2 (FP competition on the coast and northern Amazon); \textbf{gray} = 2 layer polygons without UBIGEO match (the 58 newly created districts lack vector polygons and are not drawn).}
+\label{fig:mapa}
+\end{figure}
+
+\section{Discussion}
+
+These findings support our hypothesis: Peruvian districts do not group into uniform geographic macro-zones, but into multivariate profiles defined by local party competition, consistent with Encinas and Fuentes Diestra \cite{encinas2021}. By tracking all major forces, victory margins, and ENP across all 1,890 districts, our approach reveals the hyperfragmented bloc (Cluster 1) that winner-only maps overlook.
+
+Methodologically, filtering marginal tickets and adding structural indicators confirms D\'iaz-Arguello's criterion \cite{diaz2025}: compared to Scheme A, Silhouette rose from 0.1409 to 0.2841 ($k = 2$) and 0.2650 ($k = 3$), while Davies-Bouldin fell to 1.3214 and 1.4868. Moreover, agreement between K-Means and Ward HAC ($\mathrm{ARI} = 0.5971$ at $k = 3$; $\mathrm{ARI} = 0.7267$ at $k = 2$) shows that the clusters are not an artifact of one algorithm, aligning with regional studies \cite{rebolledo2025, jacintho2021}.
+
+Although Spectral Clustering achieved a similar Silhouette at $k = 3$ ($S = 0.2651$) and a lower Davies-Bouldin ($DB = 1.1231$), we chose K-Means because it achieves stronger global cluster separation (Calinski-Harabasz 702.34 vs. 562.70), provides directly interpretable centroids, and avoids isolating a tiny 72-district residual cluster.
+
+Finally, our unit of analysis is the district, not the individual voter. The clusters describe aggregate territorial patterns and do not claim to explain individual voter motives, avoiding the ecological fallacy noted by Zachar\'ias et~al.~\cite{zacharias2015}. On the engineering side, the CRISP-DM pipeline resolved UBIGEO mismatches and leaves a reusable, auditable workflow for future elections.
+
+\section{Conclusions}
+
+\begin{enumerate}
+    \item Addressing the first specific objective, we consolidated all 1,890 Peruvian districts by deterministically reconciling INEI and RENIEC/ONPE UBIGEO codes without sample loss. Feature engineering removed the dimensional noise of the 35 raw tickets, raising Silhouette from 0.1409 (Baseline at $k = 2$) to 0.2841 ($k = 2$) and 0.2650 ($k = 3$), lowering Davies-Bouldin to 1.3214 and 1.4868, and increasing Calinski-Harabasz to 824.39 and 702.34.
+    \item Addressing the second specific objective, multi-algorithm benchmarking showed high geometric stability at $k = 2$ ($\mathrm{ARI} > 0.72$ across K-Means, PAM, and Ward HAC) and solid agreement at $k = 3$ ($\mathrm{ARI} = 0.5971$, $\mathrm{NMI} = 0.6133$ between K-Means and Ward HAC). K-Means at $k = 3$ captures local competitive structure better than fixed macro-zones while keeping computation light and centroids transparent.
+    \item Addressing the third specific objective, spatial and statistical integration uncovered three clear profiles: Andean-Rural Hegemony (JPP 47.70\,\%, MV 32.70 pp, $n = 672$, blue), Central and Intermediate-City Hyperfragmentation (ENP = 8.07, MV 6.80 pp, $n = 604$, green), and Urban-Coastal Competition (FP 27.99\,\%, MV 13.69 pp, $n = 614$, red), alongside full documentation of the five three-decimal ties against ONPE's nominal tally.
+    \item Combining these clusters with INEI poverty and rurality indicators \cite{inei2025_pobreza} and prior literature \cite{sulmont2018, quintanilla2020, encinas2021, zacharias2015} helps explain why districts vote so differently. In Andean-rural districts with higher monetary poverty (Cajamarca, Ayacucho, Apur\'imac, Huancavelica, Hu\'anuco), support concentrates behind a regional-identity option like JPP (47.70\,\%, ENP = 3.89). In intermediate cities and south-central corridors with more diverse economies (Jun\'in, Arequipa, Cusco, \'Ancash, Puno), votes split across emerging lists (ENP = 8.07, margin 6.80 pp). Meanwhile, urban-coastal and northern Amazon districts (Lima, La Libertad, Piura, Loreto) show polarized competition led by Fuerza Popular (27.99\,\%). This interpretation accounts for aggregate territorial patterns without making individual-level claims \cite{zacharias2015}.
+\end{enumerate}
+
+\section{Limitations}
+
+Six limitations apply: 1) aggregate district data cannot support individual-level inferences (ecological fallacy); 2) each district carries equal weight regardless of registered-voter population; 3) 58 newly created districts entered the mathematical clustering but lacked polygons in the simplified GeoJSON map; 4) transition districts show gradual boundaries between clusters; 5) analyzing a single election does not measure longitudinal volatility; and 6) formal spatial-contiguity matrices were not built into the clustering objective.
+
+\section*{Data and Code Availability}
+
+All materials needed to replicate this study---the Python pipeline (\texttt{pipeline\_electoral\_peru\_2026.py}), execution guide (\texttt{README.md}), cleaned district matrix (\texttt{dataset\_onpe\_1890\_distritos.xlsx}, $N = 1{,}890$), and benchmark metrics (\texttt{resultados\_paper\_laccei\_2026.json})---are openly hosted without authentication at \url{https://github.com/Lumitico/elecciones-peru-2026-ml}. Runs used Python 3.11 with scikit-learn 1.4 \cite{pedregosa2011}, pandas 2.2, numpy 1.26, and scipy 1.12, with fixed seed \texttt{random\_state = 42}, \texttt{n\_init = 10}, and \texttt{k-means++}.
+
+\balance
+\begin{thebibliography}{00}
+
+\bibitem{idea2024} International IDEA, ``Americas --- January--June 2024,'' Democracy Tracker, as of June 30, 2024. [Online]. Available: \url{https://www.idea.int/democracytracker/region/americas}
+
+\bibitem{latinobarometro2024} Corporaci\'on Latinobar\'ometro, ``Informe Latinobar\'ometro 2024,'' Santiago, Chile, sec. 4.11.6, 2024. [Online]. Available: \url{https://www.latinobarometro.org/documents/LAT2024/latinobarometro-informe-2024.pdf}
+
+\bibitem{sulmont2018} D. Sulmont, ``¿Existe el voto program\'atico en elecciones con un sistema de partidos pol\'iticos d\'ebil? Un an\'alisis de las elecciones presidenciales peruanas,'' \textit{Revista de Ciencia Pol\'itica}, vol. 38, no. 3, pp. 429--457, 2018. doi: \href{https://doi.org/10.4067/S0718-090X2018000300429}{10.4067/S0718-090X2018000300429}
+
+\bibitem{levitsky2003} S. Levitsky and M. S. Cameron, ``Democracy without Parties? Political Parties and Regime Change in Fujimori's Peru,'' \textit{Latin American Politics and Society}, vol. 45, no. 3, pp. 1--33, 2003. doi: \href{https://doi.org/10.1111/j.1548-2456.2003.tb00248.x}{10.1111/j.1548-2456.2003.tb00248.x}
+
+\bibitem{quintanilla2020} A. Quintanilla Ponce, ``Algunas constantes en la conducta electoral de los pobladores rurales del Per\'u,'' \textit{Revista Elecciones}, vol. 19, no. 20, pp. 297--326, 2020. doi: \href{https://doi.org/10.53557/Elecciones.2020.v19n20.11}{10.53557/Elecciones.2020.v19n20.11}
+
+\bibitem{carranza2022} N. Carranza Pinedo, ``Elecciones Internas Per\'u 2022: abriendo la caja negra de los datos electorales,'' \textit{Revista Elecciones}, vol. 21, no. 23, pp. 11--38, 2022. doi: \href{https://doi.org/10.53557/Elecciones.2022.v21n23.11}{10.53557/Elecciones.2022.v21n23.11}
+
+\bibitem{encinas2021} D. Encinas and A. Fuentes Diestra, ``La geograf\'ia pol\'itica de las Elecciones Presidenciales de 2021 en Per\'u,'' \textit{Revista Elecciones}, vol. 20, no. 22, pp. 231--282, 2021. doi: \href{https://doi.org/10.53557/Elecciones.2021.v20n22.07}{10.53557/Elecciones.2021.v20n22.07}
+
+\bibitem{jne2025_inscripcion} Jurado Nacional de Elecciones (JNE), ``JNE confirma que 36 f\'ormulas presidenciales solicitaron su inscripci\'on,'' Press Release, Dec. 24, 2025. [Online]. Available: \url{https://portal.jne.gob.pe/portal/Pagina/Nota/19542}
+
+\bibitem{jne2026_compendio} Jurado Nacional de Elecciones (JNE), ``Compendio Normativo y Registro Oficial del Proceso de Elecciones Generales 2026,'' Institutional Portal, Lima, Peru, 2026. [Online]. Available: \url{https://portal.jne.gob.pe/portal/Pagina/Ver/979/page/Elecciones-Generales-2026}
+
+\bibitem{jee2026_pte} Jurado Electoral Especial de Lima Centro 1, ``Resoluci\'on N.$^\circ$ 01246-2026-JEE-LIC1/JNE: Declarar sin efecto la f\'ormula presidencial del Partido de los Trabajadores y Emprendedores (PTE-Per\'u) y disponer c\'omputo de votos como nulos,'' \textit{Diario Oficial El Peruano}, Lima, Peru, 2026. [Online]. Available: \url{https://busquedas.elperuano.pe/normaslegales/resolucion-n-01246-2026-jee-lic1jne/}
+
+\bibitem{onpe2026_resultados_web} Oficina Nacional de Procesos Electorales (ONPE), ``Elecciones Generales 2026: Resultados en tiempo real y c\'omputo distrital oficial de la primera vuelta presidencial,'' Official Electoral Tally Platform EG 2026, Lima, Peru, 2026. [Online]. Available: \url{https://eg2026.onpe.gob.pe/electores-y-miembros-de-mesa/resultados-en-tiempo-real/}
+
+\bibitem{onpe2026_analitica1} Oficina Nacional de Procesos Electorales (ONPE), ``Anal\'itica Electoral no. 1: Participaci\'on electoral EG 2026: ciudadan\'ia, territorios y miembros de mesa,'' Lima, Peru, 2026. [Online]. Available: \url{https://www.gob.pe/institucion/onpe/informes-publicaciones/8325351-analitica-electoral-1-participacion-electoral-eg-2026-ciudadania-territorios-y-miembros-de-mesa}
+
+\bibitem{onpe2026_noticia1427006} Oficina Nacional de Procesos Electorales (ONPE), ``ONPE publica an\'alisis de los resultados de las Elecciones Generales 2026: votos, esca\~nos y perfil de autoridades (Anal\'itica Electoral N.$^\circ$ 3),'' Institutional Note, Lima, Peru, Aug. 2026. [Online]. Available: \url{https://www.gob.pe/institucion/onpe/noticias/1427006-onpe-publica-analisis-de-los-resultados-de-las-elecciones-generales-2026}
+
+\bibitem{zacharias2015} R. Zachar\'ias, D. Sulmont, and C. Garibotti, ``Elecciones presidenciales Per\'u 2011: factores contextuales y voto de proximidad,'' \textit{Revista Latinoamericana de Opini\'on P\'ublica}, vol. 5, pp. 79--112, 2015. doi: \href{https://doi.org/10.14201/rlop.22310}{10.14201/rlop.22310}
+
+\bibitem{rebolledo2025} C. Rebolledo-Vega, J. Reinoso, E. Cornejo, D. Obreque, and R. Baesler, ``Electoral Districts in Chile: Optimizing Socio-Economic Homogeneity and Geographic Contiguity,'' \textit{Systems}, vol. 13, no. 2, p. 85, 2025. doi: \href{https://doi.org/10.3390/systems13020085}{10.3390/systems13020085}
+
+\bibitem{jacintho2021} M. Jacintho, R. C. G. da Silva, P. J. S. Parmezan, and G. E. A. P. A. Batista, ``Analysing Spatio-Temporal Voting Patterns in the Brazilian 2020 Municipal Elections using Cluster Analysis and Trajectory Mining,'' \textit{Journal of Information and Data Management}, vol. 12, no. 1, pp. 45--60, 2021. doi: \href{https://doi.org/10.5753/jidm.2021.1932}{10.5753/jidm.2021.1932}
+
+\bibitem{silva2022} F. Silva, R. Santos, and M. Silva, ``Do Leme a Santa Cruz: a territorializa\c{c}\~ao eleitoral de Jair Bolsonaro e Marcelo Freixo na cidade do Rio de Janeiro,'' \textit{Opini\~ao P\'ublica}, vol. 28, no. 2, pp. 345--372, 2022. doi: \href{https://doi.org/10.1590/1807-0191202228192}{10.1590/1807-0191202228192}
+
+\bibitem{diaz2025} J. D\'iaz-Arguello, ``Clusterizaci\'on electoral de los municipios de Antioquia mediante algoritmo de clasificaci\'on no supervisada K-Means,'' \textit{Revista Polit\'ecnica}, vol. 21, no. 42, pp. 88--101, 2025. doi: \href{https://doi.org/10.33571/rpolitec.v21n42a6}{10.33571/rpolitec.v21n42a6}
+
+\bibitem{inei2026_directorio} Instituto Nacional de Estad\'istica e Inform\'atica (INEI), ``Directorio Nacional de Centros Poblados --- C\'odigos UBIGEO 2026,'' Spatial Data Infrastructure, Lima, Peru, 2026. [Online]. Available: \url{https://ide.inei.gob.pe/}
+
+\bibitem{ovalle2024} C. Ovalle, O. Santill\'an Aching, A. Temoche Lopez, and J. A. Bojorquez Segura, ``Comparison of Peruvian coffee varieties applying near infrared spectroscopy (NIRS) and machine learning,'' in \textit{Proc. 13th Int. Conf. Comput. Pattern Recognition (ICCPR 2024)}, Tianjin, China, 2024, pp. 240--246. doi: \href{https://doi.org/10.1145/3704323.3704367}{10.1145/3704323.3704367}
+
+\bibitem{ovalle2026_laccei} C. Ovalle, E. S\'anchez Puche, W. Cerron Valverde, and O. Santill\'an Aching, ``Predictive model to prevent injuries in athletes using Machine Learning and sensitivity analysis,'' in \textit{Proc. 24th LACCEI Int. Multi-Conf. Eng., Educ. Technol.}, Santiago, Chile, 2026. doi: \href{https://doi.org/10.18687/LACCEI2026.1.1.412}{10.18687/LACCEI2026.1.1.412}
+
+\bibitem{chapman2000} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth, ``CRISP-DM 1.0: Step-by-step data mining guide,'' SPSS Inc., Chicago, IL, 2000. [Online]. Available: \url{https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/18.0/en/ModelerCRISPDM.pdf}
+
+\bibitem{schroer2021} C. Schr\"oer, F. Kruse, and J. M. G\'omez, ``A Systematic Literature Review on Applying CRISP-DM Process Model,'' \textit{Procedia Computer Science}, vol. 181, pp. 526--534, 2021. doi: \href{https://doi.org/10.1016/j.procs.2021.01.199}{10.1016/j.procs.2021.01.199}
+
+\bibitem{eladio2020} J. Eladio, ``L\'imites distritales del Per\'u en formato GeoJSON simplificado,'' Repository juaneladio/peru-geojson, 2020. [Online]. Available: \url{https://github.com/juaneladio/peru-geojson}
+
+\bibitem{greenacre2021} M. Greenacre, ``Compositional Data Analysis,'' \textit{Annual Review of Statistics and Its Application}, vol. 8, pp. 271--299, 2021. doi: \href{https://doi.org/10.1146/annurev-statistics-042720-124436}{10.1146/annurev-statistics-042720-124436}
+
+\bibitem{rokach2005} L. Rokach and O. Maimon, ``Clustering Methods,'' in \textit{Data Mining and Knowledge Discovery Handbook}, O. Maimon and L. Rokach, Eds. Boston, MA: Springer, 2005, pp. 321--352. doi: \href{https://doi.org/10.1007/0-387-25465-X_15}{10.1007/0-387-25465-X\_15}
+
+\bibitem{hartigan1979} J. A. Hartigan and M. A. Wong, ``Algorithm AS 136: A K-Means Clustering Algorithm,'' \textit{Journal of the Royal Statistical Society. Series C (Applied Statistics)}, vol. 28, no. 1, pp. 100--108, 1979. doi: \href{https://doi.org/10.2307/2346830}{10.2307/2346830}
+
+\bibitem{ward1963} J. H. Ward, ``Hierarchical Grouping to Optimize an Objective Function,'' \textit{Journal of the American Statistical Association}, vol. 58, no. 301, pp. 236--244, 1963. doi: \href{https://doi.org/10.1080/01621459.1963.10500845}{10.1080/01621459.1963.10500845}
+
+\bibitem{dempster1977} A. P. Dempster, N. M. Laird, and D. B. Rubin, ``Maximum Likelihood from Incomplete Data via the EM Algorithm,'' \textit{Journal of the Royal Statistical Society. Series B (Methodological)}, vol. 39, no. 1, pp. 1--38, 1977. doi: \href{https://doi.org/10.1111/j.2517-6161.1977.tb01600.x}{10.1111/j.2517-6161.1977.tb01600.x}
+
+\bibitem{rousseeuw1987} P. J. Rousseeuw, ``Silhouettes: A graphical aid to the interpretation and validation of cluster analysis,'' \textit{Journal of Computational and Applied Mathematics}, vol. 20, pp. 53--65, 1987. doi: \href{https://doi.org/10.1016/0377-0427(87)90125-7}{10.1016/0377-0427(87)90125-7}
+
+\bibitem{calinski1974} T. Cali\'nski and J. Harabasz, ``A dendrite method for cluster analysis,'' \textit{Communications in Statistics}, vol. 3, no. 1, pp. 1--27, 1974. doi: \href{https://doi.org/10.1080/03610927408827101}{10.1080/03610927408827101}
+
+\bibitem{davies1979} D. L. Davies and D. W. Bouldin, ``A Cluster Separation Measure,'' \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol. PAMI-1, no. 2, pp. 224--227, 1979. doi: \href{https://doi.org/10.1109/TPAMI.1979.4766909}{10.1109/TPAMI.1979.4766909}
+
+\bibitem{inei2025_pobreza} Instituto Nacional de Estad\'istica e Inform\'atica (INEI), ``Per\'u: Evoluci\'on de la Pobreza Monetaria, 2015--2024: Informe T\'ecnico,'' Lima, Peru, 2025. [Online]. Available: \url{https://www.gob.pe/institucion/inei/informes-publicaciones/6749463-cifras-de-pobreza-2024}
+
+\bibitem{pedregosa2011} F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' \textit{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011. [Online]. Available: \url{https://jmlr.org/papers/v12/pedregosa11a.html}
+
+\end{thebibliography}
+
+\end{document}

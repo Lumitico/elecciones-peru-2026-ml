@@ -20,6 +20,7 @@ Salida: Paper_LACCEI_2026.docx
 """
 import re
 import os
+import sys
 
 import docx
 from docx import Document
@@ -36,8 +37,8 @@ except Exception:
     Image = None
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-TEX = os.path.join(BASE, 'Paper_LACCEI_2026.tex')
-OUT = os.path.join(BASE, 'Paper_LACCEI_2026.docx')
+TEX = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, 'Paper_LACCEI_2026.tex')
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(BASE, 'Paper_LACCEI_2026.docx')
 OLD = os.path.join(BASE, 'compilar_paper_laccei_2026.py')
 
 # ── Constantes de formato (template LACCEI 2026) ──────────────────────────────
@@ -747,7 +748,7 @@ def build():
     src = src.split('\\end{document}', 1)[0]
 
     blocks, body = extract_twocolumn_blocks(src)
-    assert len(blocks) == 2, 'se esperaban 2 bloques twocolumn, hay %d' % len(blocks)
+    assert len(blocks) in (1, 2), 'se esperaban 1 o 2 bloques twocolumn, hay %d' % len(blocks)
 
     ctx = TexCtx()
 
@@ -851,28 +852,29 @@ def build():
     r.font.size = Pt(9)
     add_runs(p, parse_inline(kw_en.strip().replace('\n', ' '), ctx), size=9)
 
-    # ── Página 2: título ES (1 columna) ──────────────────────────────────────
-    add_section(doc, WD_SECTION.NEW_PAGE, 1)
-    b2 = blocks[1]
-    title_es, authors_es, mentor_es, affil_es = parse_block_header(b2, ctx)
+    # ── Página 2: título ES (1 columna, solo en versión bilingüe) ───────────
+    if len(blocks) > 1:
+        add_section(doc, WD_SECTION.NEW_PAGE, 1)
+        b2 = blocks[1]
+        title_es, authors_es, mentor_es, affil_es = parse_block_header(b2, ctx)
 
-    p = new_par(doc, align=WD_ALIGN_PARAGRAPH.CENTER, size=18, before=6,
-                after=10)
-    add_runs(p, parse_inline(title_es, ctx), size=18)
-    for r in p.runs:
-        r.bold = True
+        p = new_par(doc, align=WD_ALIGN_PARAGRAPH.CENTER, size=18, before=6,
+                    after=10)
+        add_runs(p, parse_inline(title_es, ctx), size=18)
+        for r in p.runs:
+            r.bold = True
 
-    p = new_par(doc, align=WD_ALIGN_PARAGRAPH.CENTER, size=11, after=4 if mentor_es else 6)
-    add_runs(p, parse_inline(authors_es, ctx), size=11)
-    for r in p.runs:
-        r.bold = True
+        p = new_par(doc, align=WD_ALIGN_PARAGRAPH.CENTER, size=11, after=4 if mentor_es else 6)
+        add_runs(p, parse_inline(authors_es, ctx), size=11)
+        for r in p.runs:
+            r.bold = True
 
-    if mentor_es:
-        p = new_par(doc, align=WD_ALIGN_PARAGRAPH.CENTER, size=10, after=6)
-        add_runs(p, parse_inline(mentor_es, ctx), size=10)
+        if mentor_es:
+            p = new_par(doc, align=WD_ALIGN_PARAGRAPH.CENTER, size=10, after=6)
+            add_runs(p, parse_inline(mentor_es, ctx), size=10)
 
-    p = new_par(doc, align=WD_ALIGN_PARAGRAPH.CENTER, size=9, after=14)
-    add_runs(p, parse_inline(affil_es, ctx), size=9)
+        p = new_par(doc, align=WD_ALIGN_PARAGRAPH.CENTER, size=9, after=14)
+        add_runs(p, parse_inline(affil_es, ctx), size=9)
 
     # ── Cuerpo a 2 columnas ──────────────────────────────────────────────────
     add_section(doc, WD_SECTION.CONTINUOUS, 2)
@@ -996,14 +998,15 @@ def build():
             add_runs(p, parse_inline(content.strip().replace('\n', ' '), ctx),
                      size=9)
         elif env == 'thebibliography':
+            ref_title = 'References' if len(blocks) == 1 else 'Referencias'
             p = new_par(doc, align=WD_ALIGN_PARAGRAPH.CENTER, size=10,
                         before=10, after=4)
-            r = p.add_run('Referencias')
+            r = p.add_run(ref_title)
             r.font.size = Pt(10)
             if SMALL_CAPS:
                 r.font.small_caps = True
             else:
-                r.text = 'REFERENCIAS'
+                r.text = ref_title.upper()
             keys = re.findall(r'\\bibitem\{([^}]*)\}', content)
             items = re.split(r'\\bibitem\{[^}]*\}', content)[1:]
             for k, (key, item) in enumerate(zip(keys, items), 1):
