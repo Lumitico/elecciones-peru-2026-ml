@@ -78,7 +78,7 @@
 
 \twocolumn[{%
   \centering
-  {\LARGE\bfseries Territorial Clustering of Electoral Preferences in the 2026 Peruvian Presidential First Round Using Unsupervised Machine Learning on Official ONPE Data\par}
+  {\LARGE\bfseries Territorial Clustering of Electoral Preferences in Peru's Presidential First Round, Applying Machine Learning Algorithms on ONPE Data in 2026\par}
   \vspace{1.8ex}
   {\normalsize\bfseries Luis Miguel Tirabantes C\'ordova$^{1}$\par}
   \vspace{0.4ex}
@@ -400,6 +400,8 @@ Although Spectral Clustering achieved a similar Silhouette at $k = 3$ ($S = 0.26
 Finally, our unit of analysis is the district, not the individual voter. The clusters describe aggregate territorial patterns and do not claim to explain individual voter motives, avoiding the ecological fallacy noted by Zachar\'ias et~al.~\cite{zacharias2015}. On the engineering side, the CRISP-DM pipeline resolved UBIGEO mismatches and leaves a reusable, auditable workflow for future elections.
 
 \section{Conclusions}
+
+Addressing the general objective, we identified, validated, and interpreted the territorial clusters underlying district-level preferences in Peru's 2026 presidential first round using unsupervised Machine Learning under CRISP-DM, showing that all 1,890 districts group into three clear competitive profiles rather than traditional geographic macro-zones. Specifically:
 
 \begin{enumerate}
     \item Addressing the first specific objective, we consolidated all 1,890 Peruvian districts by deterministically reconciling INEI and RENIEC/ONPE UBIGEO codes without sample loss. Feature engineering removed the dimensional noise of the 35 raw tickets, raising Silhouette from 0.1409 (Baseline at $k = 2$) to 0.2841 ($k = 2$) and 0.2650 ($k = 3$), lowering Davies-Bouldin to 1.3214 and 1.4868, and increasing Calinski-Harabasz to 824.39 and 702.34.

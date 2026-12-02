@@ -80,7 +80,7 @@
 % ═══════════════ PÁGINA 1 — VERSIÓN EN INGLÉS (formato camera-ready LACCEI, cf. Contribution_412) ═══════════════
 \twocolumn[{%
   \centering
-  {\LARGE\bfseries Territorial Clustering of Electoral Preferences in the 2026 Peruvian Presidential First Round Using Unsupervised Machine Learning on Official ONPE Data\par}
+  {\LARGE\bfseries Territorial Clustering of Electoral Preferences in Peru's Presidential First Round, Applying Machine Learning Algorithms on ONPE Data in 2026\par}
   \vspace{1.8ex}
   {\normalsize\bfseries Luis Miguel Tirabantes C\'ordova$^{1}$\par}
   \vspace{0.4ex}
@@ -108,7 +108,7 @@ Territorial clustering, electoral open data, unsupervised Machine Learning, pres
 % ═══════════════ PÁGINA 2 — VERSIÓN EN ESPAÑOL ═══════════════
 \twocolumn[{%
   \centering
-  {\LARGE\bfseries Clusterización territorial de las preferencias electorales en la primera vuelta presidencial del Perú 2026 aplicando algoritmos de Machine Learning no supervisado sobre datos de la ONPE\par}
+  {\LARGE\bfseries Clusterización territorial de las preferencias electorales en la primera vuelta presidencial del Perú, aplicando algoritmos de Machine Learning sobre datos de la ONPE en el 2026\par}
   \vspace{1.8ex}
   {\normalsize\bfseries Luis Miguel Tirabantes Córdova$^{1}$\par}
   \vspace{0.4ex}
@@ -428,6 +428,8 @@ Si bien Spectral Clustering logró en $k = 3$ una silueta similar ($S = 0.2651$)
 Conviene recordar el alcance del análisis: trabajamos con datos agregados por distrito, no con encuestas individuales. Los perfiles describen cómo votan las circunscripciones en conjunto y no explican motivaciones personales, evitando caer en la falacia ecológica señalada por Zacharías et~al.~\cite{zacharias2015}. En la parte técnica, el pipeline bajo CRISP-DM resolvió las diferencias de UBIGEO y queda listo para auditarse o aplicarse en futuras elecciones.
 
 \section{Conclusiones}
+
+En cumplimiento del objetivo general, se determinaron, validaron e interpretaron los clústeres territoriales que estructuran las preferencias distritales de la primera vuelta presidencial del Perú en 2026 mediante Machine Learning no supervisado bajo CRISP-DM, demostrando que los 1,890 distritos se organizan en tres perfiles competitivos definidos y no en macrozonas geográficas tradicionales. A partir de ello, se desprenden las siguientes conclusiones específicas:
 
 \begin{enumerate}
     \item Sobre el primer objetivo específico, logramos reunir los 1,890 distritos del país conciliando de forma determinista los códigos UBIGEO del INEI y RENIEC/ONPE sin recortar la muestra. La ingeniería de características eliminó el ruido de las 35 listas crudas, subiendo Silhouette de 0.1409 (Línea Base en $k = 2$) a 0.2841 en $k = 2$ y 0.2650 en $k = 3$, bajando Davies-Bouldin a 1.3214 y 1.4868, y elevando Calinski-Harabasz a 824.39 y 702.34.

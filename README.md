@@ -7,8 +7,8 @@
 
 Repositorio oficial de datos homologados, código reproducible y manuscrito del artículo científico:
 
-> **Clusterización territorial de las preferencias electorales en la primera vuelta presidencial del Perú 2026 aplicando algoritmos de Machine Learning no supervisado sobre datos de la ONPE**  
-> *(Territorial Clustering of Electoral Preferences in the 2026 Peruvian Presidential First Round Using Unsupervised Machine Learning on Official ONPE Data)*
+> **Clusterización territorial de las preferencias electorales en la primera vuelta presidencial del Perú, aplicando algoritmos de Machine Learning sobre datos de la ONPE en el 2026**  
+> *(Territorial Clustering of Electoral Preferences in Peru's Presidential First Round, Applying Machine Learning Algorithms on ONPE Data in 2026)*
 
 - **Autor:** Luis Miguel Tirabantes Córdova (`u17307151@utp.edu.pe`)
 - **Docente Asesor (*Faculty Mentor*):** Omar Santillán Aching (`c25611@utp.edu.pe`)

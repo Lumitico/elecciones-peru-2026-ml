@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Si utilizas este código, dataset homologado o resultados en tu investigación, por favor cita el artículo de LACCEI 2026."
-title: "Clusterización territorial de las preferencias electorales en la primera vuelta presidencial del Perú 2026 aplicando algoritmos de Machine Learning no supervisado sobre datos de la ONPE"
+title: "Clusterización territorial de las preferencias electorales en la primera vuelta presidencial del Perú, aplicando algoritmos de Machine Learning sobre datos de la ONPE en el 2026"
 type: software
 authors:
   - family-names: "Tirabantes Córdova"
@@ -22,7 +22,7 @@ license: "MIT"
 repository-code: "https://github.com/Lumitico/elecciones-peru-2026-ml"
 preferred-citation:
   type: conference-paper
-  title: "Territorial Clustering of Electoral Preferences in the 2026 Peruvian Presidential First Round Using Unsupervised Machine Learning on Official ONPE Data"
+  title: "Territorial Clustering of Electoral Preferences in Peru's Presidential First Round, Applying Machine Learning Algorithms on ONPE Data in 2026"
   authors:
     - family-names: "Tirabantes Córdova"
       given-names: "Luis Miguel"
