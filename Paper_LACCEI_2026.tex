@@ -429,7 +429,7 @@ Conviene recordar el alcance del análisis: trabajamos con datos agregados por d
 
 \section{Conclusiones}
 
-En cumplimiento del objetivo general, se determinaron, validaron e interpretaron los clústeres territoriales que estructuran las preferencias distritales de la primera vuelta presidencial del Perú en 2026 mediante Machine Learning no supervisado bajo CRISP-DM, demostrando que los 1,890 distritos se organizan en tres perfiles competitivos definidos y no en macrozonas geográficas tradicionales. A partir de ello, se desprenden las siguientes conclusiones específicas:
+En respuesta al objetivo general, se identificaron, validaron e interpretaron tres clústeres territoriales en los 1,890 distritos del Perú con K-Means ($k = 3$) bajo CRISP-DM: Hegemonía Andino-Rural, Hiperfragmentación y Competitividad Urbano-Costera, superando la división tradicional en macrozonas geográficas. En detalle:
 
 \begin{enumerate}
     \item Sobre el primer objetivo específico, logramos reunir los 1,890 distritos del país conciliando de forma determinista los códigos UBIGEO del INEI y RENIEC/ONPE sin recortar la muestra. La ingeniería de características eliminó el ruido de las 35 listas crudas, subiendo Silhouette de 0.1409 (Línea Base en $k = 2$) a 0.2841 en $k = 2$ y 0.2650 en $k = 3$, bajando Davies-Bouldin a 1.3214 y 1.4868, y elevando Calinski-Harabasz a 824.39 y 702.34.
